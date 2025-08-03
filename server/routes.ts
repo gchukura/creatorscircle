@@ -457,6 +457,63 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Contact form submission endpoint
+  app.post("/api/contact", async (req, res) => {
+    try {
+      const { name, email, subject, type, message, timestamp } = req.body;
+      
+      // Validate required fields
+      if (!name || !email || !subject || !type || !message) {
+        return res.status(400).json({ 
+          success: false, 
+          error: "All fields are required" 
+        });
+      }
+
+      // Send to Google Sheets (you'll need to set up the Google Apps Script URL)
+      const googleScriptUrl = process.env.GOOGLE_SCRIPT_URL;
+      
+      if (!googleScriptUrl) {
+        console.warn('GOOGLE_SCRIPT_URL not configured. Contact form submission received but not forwarded.');
+        // Still return success to user, but log for admin
+        return res.json({ 
+          success: true, 
+          message: "Message received (pending configuration)" 
+        });
+      }
+
+      const formData = new URLSearchParams({
+        name,
+        email,
+        subject,
+        type,
+        message,
+        timestamp: timestamp || new Date().toISOString()
+      });
+
+      const response = await fetch(googleScriptUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: formData
+      });
+
+      if (response.ok) {
+        res.json({ success: true, message: "Message sent successfully" });
+      } else {
+        throw new Error(`Google Script responded with status: ${response.status}`);
+      }
+
+    } catch (error) {
+      console.error("Contact form submission error:", error);
+      res.status(500).json({ 
+        success: false, 
+        error: "Failed to send message" 
+      });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
