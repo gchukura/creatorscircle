@@ -1,0 +1,644 @@
+# CreatorsCircle.com - Complete Technical Specification & Replit Prompt
+
+## Project Overview
+Build a comprehensive AI-powered creator tools platform featuring 12 specialized YouTube optimization tools. The site should replicate the exact design from the provided mockup with full SEO optimization.
+
+## Technical Architecture
+
+### Tech Stack
+- **Framework:** Next.js 14 (App Router)
+- **Styling:** Tailwind CSS
+- **Backend:** Next.js API routes
+- **AI Integration:** Anthropic Claude API
+- **Data Integration:** YouTube Data API v3
+- **Deployment:** Vercel (via Replit)
+- **SEO:** Next.js built-in SEO features + metadata
+
+### Project Structure
+```
+creators-circle/
+├── app/
+│   ├── layout.js (global layout)
+│   ├── page.js (homepage)
+│   ├── globals.css
+│   ├── tools/
+│   │   ├── title-generator/page.js
+│   │   ├── description-generator/page.js
+│   │   ├── script-generator/page.js
+│   │   ├── transcript-extractor/page.js
+│   │   ├── video-summarizer/page.js
+│   │   ├── earnings-calculator/page.js
+│   │   ├── rank-tracker/page.js
+│   │   ├── keyword-research/page.js
+│   │   ├── channel-audit/page.js
+│   │   ├── hashtag-generator/page.js
+│   │   ├── tag-extractor/page.js
+│   │   └── tag-generator/page.js
+│   └── api/
+│       ├── claude/route.js
+│       ├── youtube/route.js
+│       └── tools/
+│           ├── [toolname]/route.js (for each tool)
+├── components/
+│   ├── ToolCard.js
+│   ├── ToolForm.js
+│   ├── ResultsDisplay.js
+│   └── Layout/
+│       ├── Header.js
+│       └── Footer.js
+├── lib/
+│   ├── claude.js
+│   ├── youtube.js
+│   └── prompts.js
+├── public/
+│   └── images/
+└── styles/
+```
+
+## Tool Specifications
+
+### AI-Powered Tools (Claude API)
+
+#### 1. Title Generator
+**Input Fields:**
+- Video topic/niche (text)
+- Target audience age/demographic (dropdown)
+- Emotional hook desired (dropdown: curiosity, urgency, controversy, etc.)
+- Video format (dropdown: tutorial, review, story, etc.)
+- Competitor channel (optional text)
+- Keywords (text)
+
+**Claude Prompt Template:**
+```
+You are a YouTube title optimization specialist with 10+ years of experience creating viral titles. Analyze the following parameters and generate 10 compelling, click-worthy titles:
+
+Topic: {topic}
+Target Audience: {audience}
+Emotional Hook: {hook}
+Video Format: {format}
+Competitor Channel: {competitor}
+Keywords to include: {keywords}
+
+For each title, apply these advanced strategies:
+1. Use psychological triggers specific to the {audience} demographic
+2. Incorporate the {hook} emotion authentically 
+3. Apply format-specific title structures for {format} content
+4. Include power words that drive clicks without being clickbait
+5. Optimize for YouTube's algorithm while maintaining human appeal
+6. Ensure 50-70 character count for mobile optimization
+7. If competitor provided, differentiate from their style while capturing their audience
+
+Output format: Return 10 numbered titles with brief explanations of the psychological strategy used.
+```
+
+#### 2. Description Generator
+**Input Fields:**
+- Video topic/main points (textarea)
+- Target audience persona (text)
+- Call-to-action goal (dropdown)
+- Related videos/playlists (optional text)
+- Monetization type (dropdown)
+- Hook style (dropdown)
+
+**Claude Prompt Template:**
+```
+You are a YouTube description copywriter who has generated over $10M in creator revenue through optimized descriptions. Create a comprehensive video description using these parameters:
+
+Video Topic/Points: {topic}
+Target Audience Persona: {audience}
+Primary CTA Goal: {cta_goal}
+Related Content: {related_content}
+Monetization Strategy: {monetization}
+Hook Style: {hook_style}
+
+Structure the description with these advanced elements:
+1. HOOK (First 125 characters): Use {hook_style} approach to grab attention in search previews
+2. VALUE PROPOSITION: Clearly state what the viewer will gain, tailored to {audience}
+3. CONTENT BREAKDOWN: Use timestamps and bullet points for key topics from {topic}
+4. STRATEGIC CTA: Implement {cta_goal} naturally within the content flow
+5. MONETIZATION INTEGRATION: Seamlessly weave in {monetization} elements without being pushy
+6. RELATED CONTENT PROMOTION: Cross-promote {related_content} strategically
+7. SEO OPTIMIZATION: Include relevant keywords naturally throughout
+8. COMMUNITY BUILDING: Add engagement questions specific to the topic
+9. SOCIAL PROOF: Suggest ways to incorporate credibility markers
+
+Format: Provide the complete description (400-500 words) with clear section markers.
+```
+
+#### 3. Script Generator
+**Input Fields:**
+- Video format (dropdown)
+- Video length target (dropdown)
+- Host personality (dropdown)
+- Key points to cover (textarea)
+- Audience expertise level (dropdown)
+- Engagement elements needed (checkboxes)
+
+**Claude Prompt Template:**
+```
+You are a YouTube script writer who has crafted scripts for channels with 100M+ combined views. Create a {format} video script with these specifications:
+
+Video Format: {format}
+Target Length: {length}
+Host Personality: {personality}
+Key Points to Cover: {key_points}
+Audience Level: {expertise_level}
+Engagement Elements: {engagement_elements}
+
+Script Structure Requirements:
+1. HOOK (0-15 seconds): Create pattern interrupt specific to {personality} style that promises value for {expertise_level} audience
+2. INTRODUCTION (15-30 seconds): Build credibility and preview value using {personality} tone
+3. MAIN CONTENT: Break down {key_points} into digestible segments appropriate for {expertise_level}
+   - Use {personality} language patterns throughout
+   - Include {engagement_elements} at strategic moments
+   - Maintain pacing suitable for {length} duration
+4. TRANSITIONS: Create smooth bridges between points that maintain {personality} voice
+5. ENGAGEMENT MOMENTS: Integrate {engagement_elements} naturally (polls, comments, calls-to-action)
+6. CONCLUSION: Strong finish with clear next steps and community building
+
+Special Considerations:
+- Match energy level to {personality} throughout
+- Adjust complexity for {expertise_level} without being condescending
+- Include retention hooks every 30-60 seconds for {length} videos
+- Add visual cue suggestions for key moments
+
+Output: Full script with timing markers, engagement cues, and personality notes.
+```
+
+#### 4. Hashtag Generator
+**Input Fields:**
+- Content category/niche (text)
+- Video mood/vibe (dropdown)
+- Target reach (dropdown)
+- Trending event/season (optional text)
+- Audience size preference (dropdown)
+
+**Claude Prompt Template:**
+```
+You are a social media strategist specializing in YouTube hashtag optimization with expertise in viral content patterns. Generate a strategic hashtag mix based on these parameters:
+
+Content Category: {category}
+Video Mood/Vibe: {mood}
+Target Reach: {reach}
+Trending Connection: {trending}
+Audience Size Strategy: {audience_size}
+
+Create a hashtag strategy with these components:
+
+1. PRIMARY HASHTAGS (3-5): High-traffic tags in {category} that match {mood}
+2. NICHE HASHTAGS (5-7): Specific to your exact content within {category}
+3. MOOD HASHTAGS (2-3): Capture the {mood} emotion/energy
+4. TRENDING HASHTAGS (1-2): Connect to {trending} if provided
+5. REACH OPTIMIZATION: Balance based on {audience_size} preference
+   - If "broad": Include high-competition, high-volume tags
+   - If "niche": Focus on lower-competition, targeted tags
+6. GEOGRAPHIC TAGS: Include location-based tags if relevant to {reach}
+7. COMMUNITY TAGS: Tags that encourage engagement within {category}
+
+Advanced Strategy:
+- Mix hashtag sizes (mega, macro, micro) based on {audience_size}
+- Include 2-3 "discovery" hashtags for new audience growth
+- Add 1-2 branded/campaign hashtags if trending connection exists
+- Ensure mood alignment across all selected hashtags
+
+Output: 15-20 hashtags with brief strategy explanation for each category.
+```
+
+#### 5. Tag Generator
+**Input Fields:**
+- Video topic (text)
+- Competitor video URLs (textarea)
+- Target search volume (dropdown)
+- Geographic targeting (text)
+- Seasonal/trending connection (optional text)
+
+**Claude Prompt Template:**
+```
+You are a YouTube SEO analyst who has optimized tags for videos with 500M+ total views. Generate strategic tags based on this analysis:
+
+Video Topic: {topic}
+Competitor Videos: {competitor_urls}
+Search Volume Target: {search_volume}
+Geographic Focus: {geographic}
+Seasonal/Trending Element: {seasonal}
+
+Tag Generation Strategy:
+
+1. TOPIC ANALYSIS: Break down {topic} into core concepts and related terms
+2. COMPETITOR INTELLIGENCE: If {competitor_urls} provided, suggest tags that could help outrank them
+3. SEARCH VOLUME OPTIMIZATION: 
+   - If "high": Include competitive, high-volume search terms
+   - If "medium": Balance competition vs. discoverability  
+   - If "low": Focus on long-tail, specific phrases
+4. GEOGRAPHIC TARGETING: Include location-specific tags for {geographic} market
+5. SEASONAL OPTIMIZATION: Integrate {seasonal} elements if provided
+6. SEARCH INTENT MATCHING: Include tags for different search intents (how-to, review, comparison, etc.)
+
+Tag Categories to Generate:
+- PRIMARY TAGS (5-7): Direct topic matches with {search_volume} consideration
+- LONG-TAIL TAGS (8-10): Specific phrases your ideal viewer would search
+- RELATED TAGS (5-7): Adjacent topics that share audience overlap
+- TRENDING TAGS (2-3): Current popular terms related to {topic}
+- GEOGRAPHIC TAGS (2-3): Location-based if {geographic} specified
+- SEASONAL TAGS (1-2): Time-sensitive tags if {seasonal} provided
+
+Output: 25-30 tags organized by category with search volume estimates and ranking difficulty assessment.
+```
+
+### YouTube API Tools
+
+#### 6. Transcript Extractor
+**Input Fields:**
+- YouTube video URL (text)
+- Format preference (dropdown)
+- Language detection (dropdown)
+- Content filtering (checkboxes)
+- Export format (dropdown)
+
+**Processing Logic:**
+```
+1. Extract video ID from URL
+2. Use YouTube API captions.list to get available captions
+3. Download caption track using captions.download
+4. Apply content filtering based on user preferences:
+   - Remove filler words (um, uh, like)
+   - Clean grammar and punctuation
+   - Format timestamps if requested
+5. Convert to requested export format (TXT, SRT, VTT)
+6. Present formatted results with download option
+```
+
+#### 7. Video Summarizer
+**Input Fields:**
+- YouTube video URL (text)
+- Summary length (dropdown)
+- Focus area (dropdown)
+- Target audience for summary (dropdown)
+- Include timestamp references (checkbox)
+
+**Claude Prompt Template:**
+```
+You are a content summarization expert specializing in YouTube video analysis. Using the provided transcript, create a strategic summary:
+
+Video Transcript: {transcript}
+Summary Length: {length}
+Focus Area: {focus}
+Target Audience: {target_audience}
+Include Timestamps: {timestamps}
+
+Summary Requirements:
+
+1. STRATEGIC ANALYSIS: Identify the video's core value proposition and key insights
+2. AUDIENCE ADAPTATION: Tailor language and depth for {target_audience}
+3. FOCUS OPTIMIZATION: Emphasize {focus} elements throughout
+4. LENGTH CONTROL: Create {length} summary (brief=100-150 words, detailed=300-400 words, bullet=key points only)
+5. TIMESTAMP INTEGRATION: If {timestamps}=true, include relevant time markers for key points
+6. ACTIONABLE INSIGHTS: Extract practical takeaways the audience can implement
+7. CONTEXT PRESERVATION: Maintain the video's tone and intent
+
+Special Focus Areas:
+- If "key takeaways": Prioritize actionable insights and main conclusions
+- If "actionable items": Focus on step-by-step processes and implementable advice  
+- If "main arguments": Highlight logical flow and supporting evidence
+- If "educational content": Structure as learning objectives and key concepts
+
+Output Format: Well-structured summary with clear sections, bullet points for key insights, and timestamp references where requested.
+```
+
+#### 8. Tag Extractor
+**Input Fields:**
+- YouTube video URL (text)
+- Analysis depth (dropdown)
+- Export format (dropdown)
+
+**Processing Logic:**
+```
+1. Extract video ID from YouTube URL
+2. Use YouTube API videos.list with snippet part to get video metadata
+3. Extract tags from video.snippet.tags array
+4. Enhance with additional analysis based on depth:
+   - Basic: Return raw tags
+   - Detailed: Analyze tag strategy, categorize tags, suggest improvements
+   - Competitive: Compare with similar videos, identify gaps
+5. Format results based on export preference
+6. Provide downloadable results
+```
+
+### Analytics/Calculation Tools
+
+#### 9. Earnings Calculator
+**Input Fields:**
+- Channel niche/category (dropdown)
+- Average monthly views (number)
+- Audience geography (text)
+- Content type (dropdown)
+- Monetization methods (checkboxes)
+- Channel age/authority level (dropdown)
+
+**Calculation Logic & Prompt:**
+```
+You are a YouTube monetization analyst with access to industry data across all major niches. Calculate potential earnings using these parameters:
+
+Channel Niche: {niche}
+Monthly Views: {views}
+Primary Geography: {geography}
+Content Type: {content_type}
+Monetization Methods: {monetization}
+Channel Authority: {authority}
+
+Calculation Framework:
+
+1. AD REVENUE ESTIMATION:
+   - Base RPM by niche: {niche_rpm_data}
+   - Geographic multiplier for {geography}
+   - Content type adjustment for {content_type}
+   - Authority level modifier for {authority}
+   - Formula: (Monthly Views / 1000) × Adjusted RPM
+
+2. ALTERNATIVE REVENUE STREAMS:
+   - Sponsorship potential based on {niche} and {views}
+   - Affiliate marketing estimates for {content_type}
+   - Product/course sales potential in {niche}
+   - Channel membership revenue projections
+
+3. GROWTH PROJECTIONS:
+   - 6-month earning potential with current growth
+   - 12-month projections with optimization
+   - Revenue diversification recommendations
+
+Output: Detailed breakdown with conservative, realistic, and optimistic scenarios. Include actionable recommendations for increasing revenue based on current metrics.
+```
+
+#### 10. Rank Tracker
+**Input Fields:**
+- Target keywords (textarea)
+- Competitor channel URLs (textarea)
+- Geographic location (dropdown)
+- Device type (dropdown)
+- Time period (dropdown)
+- Content format (dropdown)
+
+**Processing Logic:**
+```
+1. Parse target keywords and competitor URLs
+2. Use YouTube Search API to simulate searches for each keyword
+3. Track position of user's potential content vs competitors
+4. Analyze ranking factors:
+   - Search volume estimates
+   - Competition density
+   - Content format performance
+   - Geographic variations
+5. Generate ranking opportunity analysis
+6. Provide optimization recommendations
+```
+
+#### 11. Keyword Research
+**Input Fields:**
+- Seed keyword/topic (text)
+- Content format (dropdown)
+- Competition level preference (dropdown)
+- Geographic targeting (text)
+- Seasonal trends consideration (checkbox)
+- Related topic expansion (checkbox)
+
+**Claude Prompt Template:**
+```
+You are a YouTube keyword research specialist with access to search trend data and competitive analysis tools. Conduct comprehensive keyword research:
+
+Seed Keyword: {seed_keyword}
+Content Format: {format}
+Competition Preference: {competition}
+Geographic Target: {geographic}
+Include Seasonal Trends: {seasonal}
+Expand Related Topics: {expansion}
+
+Research Framework:
+
+1. SEED ANALYSIS: Break down {seed_keyword} into core concepts and search intents
+2. KEYWORD EXPANSION: Generate 50+ related keywords using:
+   - Question-based keywords (how, what, why, when)
+   - Comparison keywords (vs, best, top)
+   - Problem-solving keywords (fix, solve, help)
+   - Format-specific keywords optimized for {format}
+
+3. COMPETITION ASSESSMENT: Categorize keywords by {competition} preference:
+   - Low: <100 competing videos, easier to rank
+   - Medium: 100-1000 competing videos, moderate difficulty
+   - High: 1000+ competing videos, high traffic potential
+
+4. GEOGRAPHIC OPTIMIZATION: Include location-specific variations for {geographic}
+5. SEASONAL ANALYSIS: If {seasonal}=true, identify time-sensitive opportunities
+6. TOPIC EXPANSION: If {expansion}=true, suggest adjacent topics with keyword overlap
+
+7. OPPORTUNITY SCORING: Rank keywords by:
+   - Search volume potential
+   - Competition difficulty
+   - Content format alignment
+   - Geographic relevance
+   - Trend momentum
+
+Output: 30-50 prioritized keywords with search volume estimates, competition scores, and content format recommendations. Include seasonal calendar if applicable.
+```
+
+#### 12. Channel Audit
+**Input Fields:**
+- Channel URL or handle (text)
+- Audit focus (checkboxes)
+- Comparison timeframe (dropdown)
+- Competitor channels (textarea)
+- Specific metrics priority (checkboxes)
+
+**Claude Prompt Template:**
+```
+You are a YouTube growth strategist who has audited 1000+ channels across all niches. Conduct a comprehensive channel audit:
+
+Channel Data: {channel_data}
+Audit Focus Areas: {focus_areas}
+Analysis Timeframe: {timeframe}
+Competitor Channels: {competitors}
+Priority Metrics: {priority_metrics}
+
+Comprehensive Audit Framework:
+
+1. PERFORMANCE ANALYSIS ({timeframe} period):
+   - Subscriber growth trends and velocity
+   - View count patterns and consistency
+   - Engagement rate analysis (likes, comments, shares)
+   - Upload frequency and timing optimization
+
+2. CONTENT STRATEGY EVALUATION:
+   - Content pillar analysis and topic clustering
+   - Title and thumbnail effectiveness
+   - Video length optimization for audience retention
+   - Series and playlist performance
+
+3. SEO & DISCOVERABILITY AUDIT:
+   - Keyword optimization across titles, descriptions, tags
+   - Search ranking performance for target terms
+   - Suggested video algorithm performance
+   - Cross-promotion and collaboration opportunities
+
+4. COMPETITIVE BENCHMARKING:
+   - Performance comparison with {competitors}
+   - Content gap analysis and opportunities
+   - Audience overlap and differentiation strategies
+   - Best practice adoption recommendations
+
+5. MONETIZATION OPTIMIZATION:
+   - Revenue stream diversification analysis
+   - Audience demographic monetization potential
+   - Sponsorship readiness and rate recommendations
+   - Product/service integration opportunities
+
+6. GROWTH ACCELERATION PLAN:
+   - Priority improvements based on {focus_areas}
+   - 30/60/90-day action plan
+   - Resource allocation recommendations
+   - Success metrics and tracking setup
+
+Output: Detailed audit report with executive summary, specific findings for each focus area, competitive analysis, and prioritized action plan with expected impact estimates.
+```
+
+## Design Requirements
+
+### Homepage Design (Exact Replica)
+- Header with "CreatorsCircle" branding
+- Hero section with "Supercharge Your YouTube Performance" headline
+- Illustration matching the provided design
+- 3x4 grid of tool cards
+- Each card with icon, title, and description
+- Clean white background with colored accents
+- Responsive design
+
+### Tool Page Design
+- Consistent header/navigation
+- Tool-specific form with styled input fields
+- Results section with copy/download functionality
+- Breadcrumb navigation
+- Related tools suggestions
+
+### SEO Optimization Requirements
+- Dynamic meta titles and descriptions for each tool page
+- Structured data markup for tools
+- XML sitemap generation
+- Optimized URLs (/tools/title-generator)
+- Open Graph tags
+- Schema.org markup for SoftwareApplication
+
+## Environment Variables Required
+```
+ANTHROPIC_API_KEY=your_claude_api_key
+YOUTUBE_API_KEY=your_youtube_api_key
+NEXT_PUBLIC_SITE_URL=https://creatorscircle.com
+```
+
+## API Integration Details
+
+### Claude API Integration
+- Use Anthropic's REST API
+- Implement rate limiting
+- Error handling for API failures
+- Response parsing and formatting
+
+### YouTube API Integration
+- YouTube Data API v3
+- Video details extraction
+- Channel statistics
+- Search functionality
+- Transcript/caption extraction
+
+## Performance & SEO Features
+- Server-side rendering for all pages
+- Optimized images and icons
+- Fast loading times (<3 seconds)
+- Mobile-responsive design
+- Accessibility compliance (WCAG 2.1)
+- Google Analytics integration ready
+
+---
+
+# REPLIT PROMPT
+
+Create a complete Next.js application for CreatorsCircle.com with the following specifications:
+
+## Initial Setup
+1. Create a new Next.js 14 project with App Router
+2. Install dependencies: tailwindcss, @anthropic-ai/sdk, googleapis
+3. Set up the exact folder structure specified above
+
+## Homepage Implementation
+Create an exact replica of the provided design:
+- Implement the hero section with "Supercharge Your YouTube Performance" headline
+- Create the character illustration area (use placeholder for now)
+- Build a responsive 3x4 grid of tool cards
+- Each tool card should link to its dedicated page
+- Use the exact colors and styling from the mockup
+
+## Tool Cards Data
+```javascript
+const tools = [
+  {
+    id: 'title-generator',
+    title: 'Title Generator',
+    description: 'Crafts engaging and SEO-optimized titles for YouTube videos.',
+    icon: '✏️',
+    color: 'pink'
+  },
+  {
+    id: 'description-generator', 
+    title: 'Description Generator',
+    description: 'Composes detailed and keyword-rich descriptions for videos.',
+    icon: '📝',
+    color: 'purple'
+  },
+  {
+    id: 'script-generator',
+    title: 'Script Generator', 
+    description: 'Writes an SEO-optimized script for YouTube videos in seconds.',
+    icon: '📄',
+    color: 'red'
+  },
+  // ... continue for all 12 tools
+];
+```
+
+## Individual Tool Pages
+For each tool, create:
+1. A dedicated page at `/tools/[tool-name]`
+2. SEO-optimized metadata
+3. Tool-specific form with the input fields specified
+4. Results display area
+5. API integration for processing
+
+## API Routes Implementation
+Create API routes for:
+1. `/api/claude/route.js` - Handle Claude API calls
+2. `/api/youtube/route.js` - Handle YouTube API calls  
+3. `/api/tools/[toolname]/route.js` - Tool-specific processing
+
+## Key Implementation Requirements:
+1. Make the site look EXACTLY like the provided mockup
+2. Implement full SEO optimization with proper meta tags
+3. Create working forms for all 12 tools
+4. Integrate Claude API for AI tools
+5. Integrate YouTube API for data tools
+6. Ensure mobile responsiveness
+7. Add proper error handling
+8. Include loading states for API calls
+
+## Styling Guidelines:
+- Use Tailwind CSS classes
+- Match the exact color scheme from the mockup
+- Implement hover effects on tool cards
+- Ensure consistent spacing and typography
+- Mobile-first responsive design
+
+## Environment Setup:
+Create .env.local with:
+```
+ANTHROPIC_API_KEY=
+YOUTUBE_API_KEY=
+NEXT_PUBLIC_SITE_URL=
+```
+
+Build this as a production-ready application with clean, maintainable code and proper TypeScript types where beneficial. Focus on user experience and SEO optimization throughout.

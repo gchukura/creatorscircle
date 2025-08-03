@@ -1,0 +1,326 @@
+# CreatorsCircle.com - Complete Technical Specification & Replit Prompt
+
+## Project Overview
+Build a comprehensive AI-powered creator tools platform featuring 12 specialized YouTube optimization tools. The site should replicate the exact design from the provided mockup with full SEO optimization.
+
+## Technical Architecture
+
+### Tech Stack
+- **Framework:** Next.js 14 (App Router)
+- **Styling:** Tailwind CSS
+- **Backend:** Next.js API routes
+- **AI Integration:** Anthropic Claude API
+- **Data Integration:** YouTube Data API v3
+- **Deployment:** Vercel (via Replit)
+- **SEO:** Next.js built-in SEO features + metadata
+
+### Project Structure
+```
+creators-circle/
+├── app/
+│   ├── layout.js (global layout)
+│   ├── page.js (homepage)
+│   ├── globals.css
+│   ├── tools/
+│   │   ├── title-generator/page.js
+│   │   ├── description-generator/page.js
+│   │   ├── script-generator/page.js
+│   │   ├── transcript-extractor/page.js
+│   │   ├── video-summarizer/page.js
+│   │   ├── earnings-calculator/page.js
+│   │   ├── rank-tracker/page.js
+│   │   ├── keyword-research/page.js
+│   │   ├── channel-audit/page.js
+│   │   ├── hashtag-generator/page.js
+│   │   ├── tag-extractor/page.js
+│   │   └── tag-generator/page.js
+│   └── api/
+│       ├── claude/route.js
+│       ├── youtube/route.js
+│       └── tools/
+│           ├── [toolname]/route.js (for each tool)
+├── components/
+│   ├── ToolCard.js
+│   ├── ToolForm.js
+│   ├── ResultsDisplay.js
+│   └── Layout/
+│       ├── Header.js
+│       └── Footer.js
+├── lib/
+│   ├── claude.js
+│   ├── youtube.js
+│   └── prompts.js
+├── public/
+│   └── images/
+└── styles/
+```
+
+## Tool Specifications
+
+### AI-Powered Tools (Claude API)
+
+#### 1. Title Generator
+**Input Fields:**
+- Video topic/niche (text)
+- Target audience age/demographic (dropdown)
+- Emotional hook desired (dropdown: curiosity, urgency, controversy, etc.)
+- Video format (dropdown: tutorial, review, story, etc.)
+- Competitor channel (optional text)
+- Keywords (text)
+
+**Claude Prompt Template:**
+```
+You are a YouTube SEO expert. Generate 10 engaging, click-worthy titles for a YouTube video with these parameters:
+Topic: {topic}
+Target Audience: {audience}
+Emotional Hook: {hook}
+Video Format: {format}
+Competitor Channel: {competitor}
+Keywords to include: {keywords}
+
+Requirements:
+- Titles should be 50-70 characters
+- Include power words and emotional triggers
+- Optimize for YouTube search
+- Make them unique and clickable
+- Include the keywords naturally
+```
+
+#### 2. Description Generator
+**Input Fields:**
+- Video topic/main points (textarea)
+- Target audience persona (text)
+- Call-to-action goal (dropdown)
+- Related videos/playlists (optional text)
+- Monetization type (dropdown)
+- Hook style (dropdown)
+
+#### 3. Script Generator
+**Input Fields:**
+- Video format (dropdown)
+- Video length target (dropdown)
+- Host personality (dropdown)
+- Key points to cover (textarea)
+- Audience expertise level (dropdown)
+- Engagement elements needed (checkboxes)
+
+#### 4. Hashtag Generator
+**Input Fields:**
+- Content category/niche (text)
+- Video mood/vibe (dropdown)
+- Target reach (dropdown)
+- Trending event/season (optional text)
+- Audience size preference (dropdown)
+
+#### 5. Tag Generator
+**Input Fields:**
+- Video topic (text)
+- Competitor video URLs (textarea)
+- Target search volume (dropdown)
+- Geographic targeting (text)
+- Seasonal/trending connection (optional text)
+
+### YouTube API Tools
+
+#### 6. Transcript Extractor
+**Input Fields:**
+- YouTube video URL (text)
+- Format preference (dropdown)
+- Language detection (dropdown)
+- Content filtering (checkboxes)
+- Export format (dropdown)
+
+#### 7. Video Summarizer
+**Input Fields:**
+- YouTube video URL (text)
+- Summary length (dropdown)
+- Focus area (dropdown)
+- Target audience for summary (dropdown)
+- Include timestamp references (checkbox)
+
+#### 8. Tag Extractor
+**Input Fields:**
+- YouTube video URL (text)
+- Analysis depth (dropdown)
+- Export format (dropdown)
+
+### Analytics/Calculation Tools
+
+#### 9. Earnings Calculator
+**Input Fields:**
+- Channel niche/category (dropdown)
+- Average monthly views (number)
+- Audience geography (text)
+- Content type (dropdown)
+- Monetization methods (checkboxes)
+- Channel age/authority level (dropdown)
+
+#### 10. Rank Tracker
+**Input Fields:**
+- Target keywords (textarea)
+- Competitor channel URLs (textarea)
+- Geographic location (dropdown)
+- Device type (dropdown)
+- Time period (dropdown)
+- Content format (dropdown)
+
+#### 11. Keyword Research
+**Input Fields:**
+- Seed keyword/topic (text)
+- Content format (dropdown)
+- Competition level preference (dropdown)
+- Geographic targeting (text)
+- Seasonal trends consideration (checkbox)
+- Related topic expansion (checkbox)
+
+#### 12. Channel Audit
+**Input Fields:**
+- Channel URL or handle (text)
+- Audit focus (checkboxes)
+- Comparison timeframe (dropdown)
+- Competitor channels (textarea)
+- Specific metrics priority (checkboxes)
+
+## Design Requirements
+
+### Homepage Design (Exact Replica)
+- Header with "CreatorsCircle" branding
+- Hero section with "Supercharge Your YouTube Performance" headline
+- Illustration matching the provided design
+- 3x4 grid of tool cards
+- Each card with icon, title, and description
+- Clean white background with colored accents
+- Responsive design
+
+### Tool Page Design
+- Consistent header/navigation
+- Tool-specific form with styled input fields
+- Results section with copy/download functionality
+- Breadcrumb navigation
+- Related tools suggestions
+
+### SEO Optimization Requirements
+- Dynamic meta titles and descriptions for each tool page
+- Structured data markup for tools
+- XML sitemap generation
+- Optimized URLs (/tools/title-generator)
+- Open Graph tags
+- Schema.org markup for SoftwareApplication
+
+## Environment Variables Required
+```
+ANTHROPIC_API_KEY=your_claude_api_key
+YOUTUBE_API_KEY=your_youtube_api_key
+NEXT_PUBLIC_SITE_URL=https://creatorscircle.com
+```
+
+## API Integration Details
+
+### Claude API Integration
+- Use Anthropic's REST API
+- Implement rate limiting
+- Error handling for API failures
+- Response parsing and formatting
+
+### YouTube API Integration
+- YouTube Data API v3
+- Video details extraction
+- Channel statistics
+- Search functionality
+- Transcript/caption extraction
+
+## Performance & SEO Features
+- Server-side rendering for all pages
+- Optimized images and icons
+- Fast loading times (<3 seconds)
+- Mobile-responsive design
+- Accessibility compliance (WCAG 2.1)
+- Google Analytics integration ready
+
+---
+
+# REPLIT PROMPT
+
+Create a complete Next.js application for CreatorsCircle.com with the following specifications:
+
+## Initial Setup
+1. Create a new Next.js 14 project with App Router
+2. Install dependencies: tailwindcss, @anthropic-ai/sdk, googleapis
+3. Set up the exact folder structure specified above
+
+## Homepage Implementation
+Create an exact replica of the provided design:
+- Implement the hero section with "Supercharge Your YouTube Performance" headline
+- Create the character illustration area (use placeholder for now)
+- Build a responsive 3x4 grid of tool cards
+- Each tool card should link to its dedicated page
+- Use the exact colors and styling from the mockup
+
+## Tool Cards Data
+```javascript
+const tools = [
+  {
+    id: 'title-generator',
+    title: 'Title Generator',
+    description: 'Crafts engaging and SEO-optimized titles for YouTube videos.',
+    icon: '✏️',
+    color: 'pink'
+  },
+  {
+    id: 'description-generator', 
+    title: 'Description Generator',
+    description: 'Composes detailed and keyword-rich descriptions for videos.',
+    icon: '📝',
+    color: 'purple'
+  },
+  {
+    id: 'script-generator',
+    title: 'Script Generator', 
+    description: 'Writes an SEO-optimized script for YouTube videos in seconds.',
+    icon: '📄',
+    color: 'red'
+  },
+  // ... continue for all 12 tools
+];
+```
+
+## Individual Tool Pages
+For each tool, create:
+1. A dedicated page at `/tools/[tool-name]`
+2. SEO-optimized metadata
+3. Tool-specific form with the input fields specified
+4. Results display area
+5. API integration for processing
+
+## API Routes Implementation
+Create API routes for:
+1. `/api/claude/route.js` - Handle Claude API calls
+2. `/api/youtube/route.js` - Handle YouTube API calls  
+3. `/api/tools/[toolname]/route.js` - Tool-specific processing
+
+## Key Implementation Requirements:
+1. Make the site look EXACTLY like the provided mockup
+2. Implement full SEO optimization with proper meta tags
+3. Create working forms for all 12 tools
+4. Integrate Claude API for AI tools
+5. Integrate YouTube API for data tools
+6. Ensure mobile responsiveness
+7. Add proper error handling
+8. Include loading states for API calls
+
+## Styling Guidelines:
+- Use Tailwind CSS classes
+- Match the exact color scheme from the mockup
+- Implement hover effects on tool cards
+- Ensure consistent spacing and typography
+- Mobile-first responsive design
+
+## Environment Setup:
+Create .env.local with:
+```
+ANTHROPIC_API_KEY=
+YOUTUBE_API_KEY=
+NEXT_PUBLIC_SITE_URL=
+```
+
+Build this as a production-ready application with clean, maintainable code and proper TypeScript types where beneficial. Focus on user experience and SEO optimization throughout.
