@@ -31,7 +31,7 @@ export default function Home() {
                   </span>
                 </h1>
                 <p className="text-xl text-gray-600 leading-relaxed mb-8 max-w-2xl">
-                  An arsenal of free AI-powered tools that will help you create your content, optimize your performance and get ahead of your competition, choose why you loved below to get started.
+                  An arsenal of free AI-powered tools that will help you create your content, optimize your performance and get ahead of your competition.
                 </p>
               </div>
               
