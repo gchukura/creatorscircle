@@ -12,7 +12,7 @@ export default function ToolCard({ tool }: ToolCardProps) {
         <div className="p-6">
           <div className="flex items-center mb-4">
             <div className={`w-12 h-12 ${tool.color} rounded-lg flex items-center justify-center mr-4`}>
-              <i className={`${tool.icon} text-gray-700 text-xl`}></i>
+              <i className={`${tool.icon} text-gray-800 text-xl`}></i>
             </div>
             <h3 className="text-lg font-semibold text-gray-900">{tool.title}</h3>
           </div>
