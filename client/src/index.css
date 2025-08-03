@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(20, 14.3%, 4.1%);
+  --muted: hsl(60, 4.8%, 95.9%);
+  --muted-foreground: hsl(25, 5.3%, 44.7%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(20, 14.3%, 4.1%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(20, 14.3%, 4.1%);
+  --border: hsl(20, 5.9%, 90%);
+  --input: hsl(20, 5.9%, 90%);
+  --primary: hsl(207, 90%, 54%);
+  --primary-foreground: hsl(211, 100%, 99%);
+  --secondary: hsl(60, 4.8%, 95.9%);
+  --secondary-foreground: hsl(24, 9.8%, 10%);
+  --accent: hsl(60, 4.8%, 95.9%);
+  --accent-foreground: hsl(24, 9.8%, 10%);
+  --destructive: hsl(0, 84.2%, 60.2%);
+  --destructive-foreground: hsl(60, 9.1%, 97.8%);
+  --ring: hsl(20, 14.3%, 4.1%);
+  --radius: 0.5rem;
+  
+  /* Brand colors */
+  --brand-red: hsl(0, 100%, 63%);
+  --card-pink: hsl(328, 100%, 85%);
+  --card-purple: hsl(264, 100%, 83%);
+  --card-red: hsl(0, 100%, 76%);
+  --card-orange: hsl(24, 100%, 70%);
+  --card-blue: hsl(207, 100%, 70%);
+  --card-green: hsl(120, 100%, 76%);
+  --card-yellow: hsl(48, 100%, 70%);
+  --card-teal: hsl(162, 100%, 70%);
+  --card-cyan: hsl(190, 100%, 70%);
+  --card-lime: hsl(96, 100%, 70%);
+  --card-coral: hsl(0, 100%, 80%);
+  --card-lavender: hsl(264, 100%, 87%);
+}
+
+.dark {
+  --background: hsl(240, 10%, 3.9%);
+  --foreground: hsl(0, 0%, 98%);
+  --muted: hsl(240, 3.7%, 15.9%);
+  --muted-foreground: hsl(240, 5%, 64.9%);
+  --popover: hsl(240, 10%, 3.9%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 10%, 3.9%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(240, 3.7%, 15.9%);
+  --input: hsl(240, 3.7%, 15.9%);
+  --primary: hsl(207, 90%, 54%);
+  --primary-foreground: hsl(211, 100%, 99%);
+  --secondary: hsl(240, 3.7%, 15.9%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --accent: hsl(240, 3.7%, 15.9%);
+  --accent-foreground: hsl(0, 0%, 98%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(240, 4.9%, 83.9%);
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .brand-red {
+    background-color: var(--brand-red);
+  }
+
+  .card-pink {
+    background-color: var(--card-pink);
+  }
+
+  .card-purple {
+    background-color: var(--card-purple);
+  }
+
+  .card-red {
+    background-color: var(--card-red);
+  }
+
+  .card-orange {
+    background-color: var(--card-orange);
+  }
+
+  .card-blue {
+    background-color: var(--card-blue);
+  }
+
+  .card-green {
+    background-color: var(--card-green);
+  }
+
+  .card-yellow {
+    background-color: var(--card-yellow);
+  }
+
+  .card-teal {
+    background-color: var(--card-teal);
+  }
+
+  .card-cyan {
+    background-color: var(--card-cyan);
+  }
+
+  .card-lime {
+    background-color: var(--card-lime);
+  }
+
+  .card-coral {
+    background-color: var(--card-coral);
+  }
+
+  .card-lavender {
+    background-color: var(--card-lavender);
+  }
+
+  .shadow-card {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  }
+
+  .shadow-card-hover {
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  }
+}
