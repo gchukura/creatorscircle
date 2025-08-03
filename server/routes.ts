@@ -502,7 +502,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       if (response.ok) {
         res.json({ success: true, message: "Message sent successfully" });
       } else {
-        throw new Error(`Google Script responded with status: ${response.status}`);
+        const responseText = await response.text();
+        console.error(`Google Script error: Status ${response.status}, Response: ${responseText}`);
+        throw new Error(`Google Script responded with status: ${response.status} - ${responseText}`);
       }
 
     } catch (error) {
