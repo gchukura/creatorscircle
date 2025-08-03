@@ -41,26 +41,26 @@ function Router() {
       <Route path="/about" component={About} />
       <Route path="/contact" component={Contact} />
       
-      {/* Tool pages - exact 3x4 grid layout as specified */}
+      {/* YouTube Tool pages - SEO-optimized URLs */}
       {/* Row 1 */}
-      <Route path="/tools/title-generator" component={TitleGenerator} />
-      <Route path="/tools/description-generator" component={DescriptionGenerator} />
-      <Route path="/tools/script-generator" component={ScriptGenerator} />
+      <Route path="/youtube-title-generator" component={TitleGenerator} />
+      <Route path="/youtube-description-generator" component={DescriptionGenerator} />
+      <Route path="/youtube-script-generator" component={ScriptGenerator} />
       
       {/* Row 2 */}
-      <Route path="/tools/transcript-extractor" component={TranscriptExtractor} />
-      <Route path="/tools/video-summarizer" component={VideoSummarizer} />
-      <Route path="/tools/earnings-calculator" component={EarningsCalculator} />
+      <Route path="/youtube-transcript-extractor" component={TranscriptExtractor} />
+      <Route path="/youtube-video-summarizer" component={VideoSummarizer} />
+      <Route path="/youtube-earnings-calculator" component={EarningsCalculator} />
       
       {/* Row 3 */}
-      <Route path="/tools/rank-tracker" component={RankTracker} />
-      <Route path="/tools/keyword-research" component={KeywordResearch} />
-      <Route path="/tools/channel-audit" component={ChannelAudit} />
+      <Route path="/youtube-rank-tracker" component={RankTracker} />
+      <Route path="/youtube-keyword-research" component={KeywordResearch} />
+      <Route path="/youtube-channel-audit" component={ChannelAudit} />
       
       {/* Row 4 */}
-      <Route path="/tools/hashtag-generator" component={HashtagGenerator} />
-      <Route path="/tools/tag-extractor" component={TagExtractor} />
-      <Route path="/tools/tag-generator" component={TagGenerator} />
+      <Route path="/youtube-hashtag-generator" component={HashtagGenerator} />
+      <Route path="/youtube-tag-extractor" component={TagExtractor} />
+      <Route path="/youtube-tag-generator" component={TagGenerator} />
       
       {/* Fallback to 404 */}
       <Route component={NotFound} />

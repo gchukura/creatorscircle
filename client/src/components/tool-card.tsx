@@ -7,7 +7,7 @@ interface ToolCardProps {
 
 export default function ToolCard({ tool }: ToolCardProps) {
   return (
-    <Link href={`/tools/${tool.id}`}>
+    <Link href={tool.url}>
       <div className="bg-white rounded-xl shadow-card hover:shadow-card-hover transition-all duration-300 hover:-translate-y-1 cursor-pointer border border-gray-100">
         <div className="p-6">
           <div className="flex items-center mb-4">

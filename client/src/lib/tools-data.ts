@@ -5,6 +5,7 @@ export interface Tool {
   icon: string;
   color: string;
   category: 'ai' | 'youtube' | 'analytics';
+  url: string;
 }
 
 export const tools: Tool[] = [
@@ -15,7 +16,8 @@ export const tools: Tool[] = [
     description: 'Crafts engaging and SEO-optimized titles for YouTube videos.',
     icon: 'fas fa-pen-fancy',
     color: 'card-pink',
-    category: 'ai'
+    category: 'ai',
+    url: '/youtube-title-generator'
   },
   {
     id: 'description-generator',
@@ -23,7 +25,8 @@ export const tools: Tool[] = [
     description: 'Composes detailed and keyword-rich descriptions for videos.',
     icon: 'fas fa-file-alt',
     color: 'card-purple',
-    category: 'ai'
+    category: 'ai',
+    url: '/youtube-description-generator'
   },
   {
     id: 'script-generator',
@@ -31,7 +34,8 @@ export const tools: Tool[] = [
     description: 'Writes an SEO-optimized script for YouTube videos in seconds.',
     icon: 'fas fa-scroll',
     color: 'card-red',
-    category: 'ai'
+    category: 'ai',
+    url: '/youtube-script-generator'
   },
   // Row 2
   {
@@ -40,7 +44,8 @@ export const tools: Tool[] = [
     description: 'Extracts transcripts/promotional from YouTube videos in seconds.',
     icon: 'fas fa-closed-captioning',
     color: 'card-orange',
-    category: 'youtube'
+    category: 'youtube',
+    url: '/youtube-transcript-extractor'
   },
   {
     id: 'video-summarizer',
@@ -48,7 +53,8 @@ export const tools: Tool[] = [
     description: 'Provides a concise summary of a given YouTube video.',
     icon: 'fas fa-compress-alt',
     color: 'card-blue',
-    category: 'ai'
+    category: 'ai',
+    url: '/youtube-video-summarizer'
   },
   {
     id: 'earnings-calculator',
@@ -56,7 +62,8 @@ export const tools: Tool[] = [
     description: 'Estimates potential YouTube earnings based on views and niche category.',
     icon: 'fas fa-dollar-sign',
     color: 'card-green',
-    category: 'analytics'
+    category: 'analytics',
+    url: '/youtube-earnings-calculator'
   },
   // Row 3
   {
@@ -65,7 +72,8 @@ export const tools: Tool[] = [
     description: 'Monitors video positions for targeted keywords on YouTube search results.',
     icon: 'fas fa-chart-line',
     color: 'card-yellow',
-    category: 'analytics'
+    category: 'analytics',
+    url: '/youtube-rank-tracker'
   },
   {
     id: 'keyword-research',
@@ -73,7 +81,8 @@ export const tools: Tool[] = [
     description: 'Generates search-traffic for a given keyword or topic.',
     icon: 'fas fa-search',
     color: 'card-teal',
-    category: 'ai'
+    category: 'ai',
+    url: '/youtube-keyword-research'
   },
   {
     id: 'channel-audit',
@@ -81,7 +90,8 @@ export const tools: Tool[] = [
     description: 'Analyzes and provides insights on channel performance metrics.',
     icon: 'fas fa-analytics',
     color: 'card-cyan',
-    category: 'youtube'
+    category: 'youtube',
+    url: '/youtube-channel-audit'
   },
   // Row 4
   {
@@ -90,7 +100,8 @@ export const tools: Tool[] = [
     description: 'Generates trending and niche-specific hashtags for video descriptions.',
     icon: 'fas fa-hashtag',
     color: 'card-lime',
-    category: 'ai'
+    category: 'ai',
+    url: '/youtube-hashtag-generator'
   },
   {
     id: 'tag-extractor',
@@ -98,7 +109,8 @@ export const tools: Tool[] = [
     description: 'Retrieves and displays tags from a given YouTube video.',
     icon: 'fas fa-tags',
     color: 'card-coral',
-    category: 'youtube'
+    category: 'youtube',
+    url: '/youtube-tag-extractor'
   },
   {
     id: 'tag-generator',
@@ -106,7 +118,8 @@ export const tools: Tool[] = [
     description: 'Creates relevant and searchable tags to boost video discoverability.',
     icon: 'fas fa-tag',
     color: 'card-lavender',
-    category: 'ai'
+    category: 'ai',
+    url: '/youtube-tag-generator'
   }
 ];
 

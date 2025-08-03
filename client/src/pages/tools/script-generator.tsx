@@ -52,8 +52,10 @@ export default function ScriptGenerator() {
   return (
     <>
       <Helmet>
-        <title>YouTube Script Generator - CreatorsCircle</title>
-        <meta name="description" content="Write SEO-optimized scripts for YouTube videos in seconds with our AI-powered script generator." />
+        <title>YouTube Script Generator - AI Video Script Writer | CreatorsCircle</title>
+        <meta name="description" content="Generate professional YouTube video scripts with AI. Create engaging content scripts tailored to your audience and niche in seconds." />
+        <meta property="og:title" content="YouTube Script Generator - CreatorsCircle" />
+        <meta property="og:description" content="Write professional YouTube video scripts with AI assistance. Perfect for creators looking to streamline content creation." />
       </Helmet>
 
       <div className="min-h-screen bg-gray-50">

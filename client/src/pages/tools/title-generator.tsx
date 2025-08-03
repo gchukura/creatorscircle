@@ -43,8 +43,10 @@ export default function TitleGenerator() {
   return (
     <>
       <Helmet>
-        <title>YouTube Title Generator - CreatorsCircle</title>
-        <meta name="description" content="Generate engaging and SEO-optimized YouTube video titles with our AI-powered title generator tool." />
+        <title>YouTube Title Generator - Create Engaging Video Titles | CreatorsCircle</title>
+        <meta name="description" content="Generate engaging and SEO-optimized YouTube video titles with our AI-powered title generator. Boost your video performance with compelling titles that get clicks and views." />
+        <meta property="og:title" content="YouTube Title Generator - CreatorsCircle" />
+        <meta property="og:description" content="Create engaging YouTube video titles that drive clicks and views with our AI-powered generator." />
       </Helmet>
 
       <div className="min-h-screen bg-gray-50">
