@@ -152,34 +152,7 @@ export default function Contact() {
                 </div>
               </form>
 
-              <div className="mt-12 pt-8 border-t border-gray-200">
-                <h3 className="text-lg font-semibold text-gray-900 mb-4">Other Ways to Reach Us</h3>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  <div className="text-center">
-                    <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mx-auto mb-3">
-                      <i className="fas fa-clock text-red-500 text-xl"></i>
-                    </div>
-                    <h4 className="font-medium text-gray-900">Response Time</h4>
-                    <p className="text-gray-600 text-sm mt-1">Within 24 hours</p>
-                  </div>
-                  
-                  <div className="text-center">
-                    <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mx-auto mb-3">
-                      <i className="fas fa-headset text-red-500 text-xl"></i>
-                    </div>
-                    <h4 className="font-medium text-gray-900">Support Hours</h4>
-                    <p className="text-gray-600 text-sm mt-1">24/7 Online Support</p>
-                  </div>
-                  
-                  <div className="text-center">
-                    <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mx-auto mb-3">
-                      <i className="fas fa-users text-red-500 text-xl"></i>
-                    </div>
-                    <h4 className="font-medium text-gray-900">Community</h4>
-                    <p className="text-gray-600 text-sm mt-1">Join our creator community</p>
-                  </div>
-                </div>
-              </div>
+              
             </div>
           </div>
         </main>
