@@ -10,6 +10,8 @@ import { useAnalytics } from "./hooks/use-analytics";
 
 // Import pages
 import Home from "@/pages/home";
+import About from "@/pages/about";
+import Contact from "@/pages/contact";
 import NotFound from "@/pages/not-found";
 
 // Import tool pages
@@ -34,6 +36,10 @@ function Router() {
     <Switch>
       {/* Home page */}
       <Route path="/" component={Home} />
+      
+      {/* Main pages */}
+      <Route path="/about" component={About} />
+      <Route path="/contact" component={Contact} />
       
       {/* Tool pages - exact 3x4 grid layout as specified */}
       {/* Row 1 */}

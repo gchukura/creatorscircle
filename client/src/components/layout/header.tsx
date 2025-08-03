@@ -16,8 +16,12 @@ export default function Header() {
             <Link href="/" className="text-gray-600 hover:text-gray-900 transition-colors">
               Tools
             </Link>
-            <a href="#" className="text-gray-600 hover:text-gray-900 transition-colors">Pricing</a>
-            <a href="#" className="text-gray-600 hover:text-gray-900 transition-colors">About</a>
+            <Link href="/about" className="text-gray-600 hover:text-gray-900 transition-colors">
+              About
+            </Link>
+            <Link href="/contact" className="text-gray-600 hover:text-gray-900 transition-colors">
+              Contact
+            </Link>
           </nav>
         </div>
       </div>
