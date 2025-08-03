@@ -8,7 +8,7 @@ export default function Footer() {
               <p>&copy; 2024 CreatorsCircle</p>
             </div>
             <div>
-              <h3 className="text-white font-bold">CreatorsCircle</h3>
+              <h3 className="text-white font-bold text-2xl">CreatorsCircle</h3>
             </div>
             <div>
               <p>All rights reserved</p>
